@@ -1,0 +1,38 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|90"}}}} -->
+<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--90)">
+<!-- wp:group {"layout":{"type":"constrained"}} -->
+<div class="wp-block-group">
+	<!-- wp:post-terms {"term":"cpx_industry_group","className":"cpx-label"} /-->
+	<!-- wp:post-title {"level":1,"fontSize":"display-l"} /-->
+	<!-- wp:post-excerpt {"fontSize":"body-l","textColor":"ink-soft"} /-->
+
+	<!-- wp:buttons -->
+	<div class="wp-block-buttons">
+		<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/packaging/">Configure packaging for this</a></div><!-- /wp:button -->
+		<!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/quote/">Request a quote</a></div><!-- /wp:button -->
+	</div>
+	<!-- /wp:buttons -->
+
+	<!-- wp:post-featured-image {"style":{"border":{"radius":"16px"}}} /-->
+	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+
+	<!--
+		Recommended formats and related industries are rendered by
+		colourpix-core, which owns the industry-to-format relation.
+		CTAs carry ?industry=<slug> so the configurator pre-selects.
+	-->
+	<!-- wp:shortcode -->
+	[colourpix_industry_formats]
+	<!-- /wp:shortcode -->
+
+	<!-- wp:shortcode -->
+	[colourpix_related_industries count="3"]
+	<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

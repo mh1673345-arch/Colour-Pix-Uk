@@ -1,0 +1,966 @@
+/**
+ * Colourpix design system — components.
+ *
+ * Implements docs/phase-2/04-component-library.md.
+ * Tokens come from theme.json; this file aliases them to short names and
+ * builds components on the aliases. Never hardcode a colour here.
+ *
+ * Contrast note: every text/surface pair below is one of the measured pairs in
+ * docs/phase-2/01-brand-direction.md. --muted is NOT permitted on --stone-wash
+ * (4.43:1, fails AA) — material-toned surfaces take --ink-soft (8.09:1).
+ *
+ * Dark theme is deliberately not wired in Phase 3. The token set exists in
+ * 01-brand-direction.md, but a half-applied dark mode across WooCommerce
+ * templates is worse than none. See the Phase 3 README.
+ */
+
+:root {
+  --paper: var(--wp--preset--color--paper);
+  --paper-dim: var(--wp--preset--color--paper-dim);
+  --card: var(--wp--preset--color--card);
+  --line: var(--wp--preset--color--line);
+  --line-strong: var(--wp--preset--color--line-strong);
+  --ink: var(--wp--preset--color--ink);
+  --ink-soft: var(--wp--preset--color--ink-soft);
+  --muted: var(--wp--preset--color--muted);
+  --accent: var(--wp--preset--color--accent);
+  --accent-deep: var(--wp--preset--color--accent-deep);
+  --accent-wash: var(--wp--preset--color--accent-wash);
+  --stone: var(--wp--preset--color--stone);
+  --stone-wash: var(--wp--preset--color--stone-wash);
+  --ok: var(--wp--preset--color--ok);
+  --attention: var(--wp--preset--color--attention);
+  --problem: var(--wp--preset--color--problem);
+  --info: var(--wp--preset--color--info);
+
+  --radius-input: var(--wp--custom--radius--input);
+  --radius-card: var(--wp--custom--radius--card);
+  --radius-media: var(--wp--custom--radius--media);
+  --radius-pill: var(--wp--custom--radius--pill);
+
+  --shadow-raised: var(--wp--preset--shadow--raised);
+}
+
+/* ---------------------------------------------------------------
+   Focus — visible on every interactive element, 2px offset 2px
+   --------------------------------------------------------------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--wp--custom--focus--width) solid var(--accent);
+  outline-offset: var(--wp--custom--focus--offset);
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------
+   Data — every number is tabular
+   --------------------------------------------------------------- */
+.cpx-num,
+.cpx-price,
+.cpx-qty,
+.cpx-dim,
+.woocommerce-Price-amount,
+.cpx-spec td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------
+   Eyebrow / label
+   --------------------------------------------------------------- */
+.cpx-label {
+  font-size: var(--wp--preset--font-size--label);
+  line-height: 1.33;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------- */
+.cpx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  font-size: var(--wp--preset--font-size--body-s);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cpx-btn--primary {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.cpx-btn--primary:hover {
+  background: var(--accent-deep);
+  color: var(--paper);
+}
+
+.cpx-btn--secondary {
+  background: var(--card);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.cpx-btn--secondary:hover {
+  border-color: var(--ink-soft);
+}
+
+.cpx-btn--quiet {
+  background: none;
+  color: var(--accent);
+  min-height: 36px;
+  padding-inline: 4px;
+}
+
+.cpx-btn--quiet:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+
+.cpx-btn--block {
+  width: 100%;
+}
+
+.cpx-btn--sm {
+  min-height: 36px;
+  padding: 7px 13px;
+  font-size: var(--wp--preset--font-size--label);
+}
+
+/*
+ * Disabled buttons state why in adjacent text (.cpx-btn__reason).
+ * --ink-soft on --stone-wash = 8.09:1.
+ */
+.cpx-btn:disabled,
+.cpx-btn[aria-disabled="true"] {
+  background: var(--stone-wash);
+  border-color: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.cpx-btn__reason {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--wp--preset--font-size--label);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------
+   Status chips — colour is never the sole carrier of meaning
+   --------------------------------------------------------------- */
+.cpx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  font-size: var(--wp--preset--font-size--label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cpx-chip__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.cpx-chip--ok {
+  background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 25%, transparent);
+}
+
+.cpx-chip--attention {
+  background: color-mix(in srgb, var(--attention) 12%, var(--paper));
+  color: var(--attention);
+  border-color: color-mix(in srgb, var(--attention) 25%, transparent);
+}
+
+.cpx-chip--problem {
+  background: color-mix(in srgb, var(--problem) 12%, var(--paper));
+  color: var(--problem);
+  border-color: color-mix(in srgb, var(--problem) 25%, transparent);
+}
+
+.cpx-chip--info {
+  background: color-mix(in srgb, var(--info) 12%, var(--paper));
+  color: var(--info);
+  border-color: color-mix(in srgb, var(--info) 25%, transparent);
+}
+
+.cpx-chip--neutral {
+  background: var(--stone-wash);
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+/* ---------------------------------------------------------------
+   Notices
+   --------------------------------------------------------------- */
+.cpx-notice {
+  display: flex;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper-dim);
+  color: var(--ink-soft);
+  font-size: var(--wp--preset--font-size--body-s);
+  line-height: 1.5;
+}
+
+.cpx-notice strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+.cpx-notice--ok {
+  background: color-mix(in srgb, var(--ok) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+}
+
+.cpx-notice--attention {
+  background: color-mix(in srgb, var(--attention) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--attention) 28%, transparent);
+}
+
+.cpx-notice--problem {
+  background: color-mix(in srgb, var(--problem) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--problem) 28%, transparent);
+}
+
+.cpx-notice--info {
+  background: color-mix(in srgb, var(--info) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--info) 28%, transparent);
+}
+
+/* ---------------------------------------------------------------
+   Image slot — a designed placeholder, not a missing asset
+   --------------------------------------------------------------- */
+.cpx-imgslot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--stone-wash);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.cpx-imgslot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 11px,
+    color-mix(in srgb, var(--stone) 11%, transparent) 11px 12px
+  );
+}
+
+.cpx-imgslot > * {
+  position: relative;
+}
+
+.cpx-imgslot__size {
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------
+   Specification table — scrolls in its own container
+   --------------------------------------------------------------- */
+.cpx-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.cpx-spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--wp--preset--font-size--body-s);
+}
+
+.cpx-spec th,
+.cpx-spec td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cpx-spec th {
+  width: 38%;
+  background: var(--paper-dim);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.cpx-spec tr:last-child th,
+.cpx-spec tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------
+   Fields
+   --------------------------------------------------------------- */
+.cpx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cpx-field > label {
+  font-size: var(--wp--preset--font-size--label);
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cpx-field input,
+.cpx-field select,
+.cpx-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-input);
+  background: var(--card);
+  font-size: var(--wp--preset--font-size--body);
+}
+
+.cpx-field input:focus,
+.cpx-field select:focus,
+.cpx-field textarea:focus {
+  border-color: var(--accent);
+}
+
+.cpx-field__hint {
+  font-size: var(--wp--preset--font-size--label);
+  color: var(--muted);
+}
+
+.cpx-field.is-invalid input,
+.cpx-field.is-invalid select,
+.cpx-field.is-invalid textarea {
+  border-color: var(--problem);
+}
+
+.cpx-field__error {
+  display: flex;
+  gap: 5px;
+  font-size: var(--wp--preset--font-size--label);
+  font-weight: 500;
+  color: var(--problem);
+}
+
+/* ---------------------------------------------------------------
+   Option group and quantity tiers
+   --------------------------------------------------------------- */
+.cpx-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cpx-opt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: var(--wp--preset--font-size--body-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cpx-opt[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cpx-opt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cpx-opt small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.cpx-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cpx-tier {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.cpx-tier[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cpx-tier__q {
+  font-size: var(--wp--preset--font-size--body-s);
+  font-weight: 650;
+}
+
+.cpx-tier__unit {
+  font-size: var(--wp--preset--font-size--label);
+  color: var(--muted);
+}
+
+.cpx-tier__total {
+  font-size: var(--wp--preset--font-size--body-s);
+  font-weight: 650;
+}
+
+.cpx-tier__save {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* ---------------------------------------------------------------
+   Artwork step on the configurator
+   --------------------------------------------------------------- */
+.cpx-configurator__timing {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.cpx-configurator__timing input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.cpx-configurator__timing:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cpx-configurator__artwork[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------
+   Checkout policy and order confirmation
+   --------------------------------------------------------------- */
+.cpx-policy {
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--attention) 28%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--attention) 8%, var(--paper));
+  font-size: var(--wp--preset--font-size--body-s);
+  line-height: 1.5;
+}
+
+.cpx-next-steps {
+  margin: 32px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper-dim);
+}
+
+.cpx-next-steps h2 {
+  margin-top: 0;
+  font-size: var(--wp--preset--font-size--title-m);
+}
+
+.cpx-next-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.cpx-next-steps__list strong {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------
+   Forms built by the plugin (quote request)
+   --------------------------------------------------------------- */
+.cpx-quote-form {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cpx-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.cpx-fieldset > legend {
+  padding: 0 7px;
+  font-size: var(--wp--preset--font-size--label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   Configurator layout
+   --------------------------------------------------------------- */
+.cpx-configurator {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-block: 20px;
+}
+
+.cpx-cfg-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cpx-cfg-step > .cpx-label {
+  margin: 0;
+}
+
+.cpx-dims {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+@container (max-width: 520px) {
+  .cpx-dims {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cpx-dims .cpx-unit-toggle {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A finish is a checkbox wearing the option-button styling. */
+.cpx-configurator__finish {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.cpx-configurator__finish input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.cpx-configurator__finish:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ---------------------------------------------------------------
+   Price panel — see 04-component-library.md section 4
+   --------------------------------------------------------------- */
+.cpx-price-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper-dim);
+}
+
+.cpx-price-panel__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.cpx-price-panel__total {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--title-l);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cpx-price-panel__unit {
+  font-size: var(--wp--preset--font-size--body-s);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cpx-basis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.cpx-basis__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--wp--preset--font-size--body-s);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.cpx-basis__row--total {
+  margin-top: 2px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cpx-pending {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--wp--preset--font-size--body-s);
+  color: var(--muted);
+}
+
+.cpx-spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-pill);
+  animation: cpx-spin 0.7s linear infinite;
+}
+
+@keyframes cpx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpx-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Artwork status chain
+   --------------------------------------------------------------- */
+.cpx-chain {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.cpx-chain__step {
+  flex: 1 1 130px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 13px;
+  border-right: 1px solid var(--line);
+  background: var(--card);
+}
+
+.cpx-chain__step:last-child {
+  border-right: 0;
+}
+
+.cpx-chain__step.is-done {
+  background: color-mix(in srgb, var(--ok) 10%, var(--paper));
+}
+
+.cpx-chain__step.is-current {
+  background: var(--accent-wash);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.cpx-chain__step.is-blocked {
+  background: color-mix(in srgb, var(--attention) 10%, var(--paper));
+  box-shadow: inset 0 2px 0 var(--attention);
+}
+
+/* ---------------------------------------------------------------
+   Dropzone
+   --------------------------------------------------------------- */
+.cpx-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 30px 22px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper-dim);
+  text-align: center;
+}
+
+.cpx-dropzone.is-over {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.cpx-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--stone-wash);
+}
+
+.cpx-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+/* ---------------------------------------------------------------
+   Market indicator
+   --------------------------------------------------------------- */
+.cpx-market {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font-size: var(--wp--preset--font-size--label);
+  font-weight: 600;
+}
+
+.cpx-market__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.cpx-market__option + .cpx-market__option {
+  border-left: 1px solid var(--line);
+}
+
+.cpx-market__option.is-current {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+a.cpx-market__option:hover {
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+}
+
+.cpx-market__flag {
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+/* Confirmation shown when switching would restate a basket. */
+.cpx-market--confirming {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border-color: color-mix(in srgb, var(--attention) 40%, transparent);
+  background: color-mix(in srgb, var(--attention) 10%, var(--paper));
+}
+
+.cpx-market__warning {
+  flex: 1 1 100%;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@container (max-width: 760px) {
+  .cpx-market--confirming {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Content lists
+   --------------------------------------------------------------- */
+.cpx-format-list,
+.cpx-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.cpx-format-list a,
+.cpx-related-list a {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-input);
+  background: var(--card);
+  font-size: var(--wp--preset--font-size--body-s);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.cpx-format-list a:hover,
+.cpx-related-list a:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.cpx-trading-details {
+  font-size: var(--wp--preset--font-size--label);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   Claim block — enforces Phase 1 section 5 structurally
+   --------------------------------------------------------------- */
+.cpx-claim[data-resolved="false"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cpx-claim[data-resolved="false"] .cpx-claim__value {
+  display: none;
+}
+
+.cpx-claim[data-resolved="true"] .cpx-claim__withheld {
+  display: none;
+}
+
+/* ---------------------------------------------------------------
+   Product card
+   --------------------------------------------------------------- */
+.cpx-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  transition: border-color 0.15s;
+}
+
+.cpx-card:hover {
+  border-color: var(--line-strong);
+}
+
+.cpx-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px 16px;
+}
+
+.cpx-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------------------------
+   Container-query layout — a card responds to its column, not the viewport
+   --------------------------------------------------------------- */
+.cpx-grid {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@container (max-width: 900px) {
+  .cpx-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (max-width: 620px) {
+  .cpx-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Screen-reader utility
+   --------------------------------------------------------------- */
+.screen-reader-text:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

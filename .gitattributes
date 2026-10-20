@@ -1,0 +1,32 @@
+# Line endings.
+#
+# Git stores text with LF and checks it out with LF on every platform, so a
+# clone on Windows, macOS or Linux produces an identical working tree.
+#
+# Without this, core.autocrlf converts on checkout and the next person to open
+# the repository on another platform sees all 128 files as modified, with no
+# real change in any of them. Set at the first commit, when normalising costs
+# nothing; set later it rewrites every line of every file in one diff.
+* text=auto eol=lf
+
+# Binary. Never normalise these, and never try to diff them as text —
+# line-ending translation corrupts them.
+*.xlsx  binary
+*.xls   binary
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.zip   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+
+# SVG is text and diffs usefully, so keep it normalised rather than binary.
+*.svg   text eol=lf

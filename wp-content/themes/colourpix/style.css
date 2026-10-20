@@ -1,0 +1,68 @@
+/*
+Theme Name: Colourpix
+Theme URI: https://example.invalid/colourpix
+Author: Colourpix
+Description: Block theme for Colourpix International — printed packaging for UK and US business buyers. Presentation only: packaging rules, pricing, artwork and quote logic live in the colourpix-core plugin.
+Requires at least: 6.6
+Tested up to: 6.8
+Requires PHP: 8.1
+Version: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: colourpix
+Tags: block-theme, e-commerce, full-site-editing
+*/
+
+/*
+ * Design tokens live in theme.json. This file carries only the theme header
+ * and the base reset. Component styles are in assets/css/design-system.css,
+ * enqueued from functions.php.
+ *
+ * Do not add pricing, availability or validation logic to the theme.
+ * See docs/phase-2/05-handoff-spec.md section 4.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Skip link — first focusable element, per docs/phase-2/04-component-library.md section 10 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 12px 20px;
+  background: var(--wp--preset--color--ink);
+  color: var(--wp--preset--color--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+:where(main):focus {
+  outline: none;
+}

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+.vite/
+
+# Environment and secrets — never commit these (Phase 1 section 3.3)
+.env
+.env.*
+!.env.example
+
+# WordPress — only the theme and plugin are ours
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/languages/
+wp-config.php
+
+# Artwork is customer data and is never version-controlled.
+# It belongs in protected storage, not in the repository (Phase 1 section 3.2.5).
+wp-content/uploads/colourpix-artwork/
+
+# Editor and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+debug.log
