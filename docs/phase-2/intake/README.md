@@ -84,6 +84,29 @@ Sheet 08 also carries the **Labels & Stickers** question (audit F7). Answer it i
 
 **Where a sheet quotes existing website content back at you** (§13 of each format sheet), that content is live today and unverified. Confirm it, correct it, or mark it to be removed. Phase 2 already treats every one of those statements as a labelled placeholder, so nothing is lost by correcting it now.
 
+### 4.1 Handling rule for the cost workbook
+
+`colourpix-cost-inputs.xlsx` is the only file in this pack with a handling rule, because it is the only one that becomes commercially confidential the moment it is filled in. Real run rates, material costs and margins are the kind of thing a competitor would like to read and a customer should never see.
+
+**The rule, in two parts.**
+
+1. **The tracked template stays blank.** The copy at `docs/phase-2/intake/colourpix-cost-inputs.xlsx` is version-controlled on purpose — it is the instrument that unblocks Phase 4, and it contains no figures (verified: zero formulas, zero numeric values). **Never type costs into it.** Open it, save a copy, and fill the copy.
+2. **The completed copy is saved outside this repository**, in a location with appropriate access restriction — wherever the business already keeps commercial information that not everyone should read. Not in this folder, not anywhere under the repository, and not in a shared drive that the whole company can browse.
+
+**Why "outside the repository" rather than a `.gitignore` rule.** Being ignored by git is not the same as being protected:
+
+- `.gitignore` has **no effect on a file that is already tracked.** If costs are typed into the template above and committed, git records them, and they stay in the history after the figures are deleted again. Removing them afterwards means rewriting history.
+- Filename-pattern rules only catch the names someone thought to list. A workbook returned as `cost-inputs FINAL.xlsx`, `cost-inputs v2 (Hassan).xlsx` or `Colourpix costs Oct.xlsx` is **not** matched by any pattern, and those are exactly the names real people use.
+- An ignored folder inside the checkout is still an unprotected file on a developer's laptop, one `git add -f` away from the history and fully readable by anyone with the repository.
+
+So the protection is **where the file lives**, not what it is called. A git rule is a reminder; the location is the control.
+
+**If figures do get committed by accident, report it immediately** — to whoever owns the repository, before any further work is pushed or shared.
+
+**Do not simply delete them in a later commit.** A deletion commit removes the figures from the current files and leaves them intact in the history, where anyone with the repository can still read them. It looks like a fix and is not one. Worse, it buries the evidence: the next person sees a clean working tree and no reason to look further.
+
+The actual remedies — rewriting history, or treating the figures as disclosed and reissuing them — are decisions for the repository owner, and both get harder once the commit has been pushed or cloned. Reporting it the same day is the difference between a local fix and a disclosure.
+
 ## 5. The 14 product fields
 
 Phase 1 §4.1 defines the product data model. `00-repo-audit-findings.md` §A records that it lists **14 required fields**, that the existing repository supplies **4**, and that none of the four is commercial.
