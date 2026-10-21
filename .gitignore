@@ -1,29 +1,156 @@
+# ---------------------------------------------------------------------------
 # Dependencies
+# ---------------------------------------------------------------------------
 node_modules/
 vendor/
 
+# ---------------------------------------------------------------------------
 # Build output
+# ---------------------------------------------------------------------------
 dist/
 build/
 .vite/
 
-# Environment and secrets — never commit these (Phase 1 section 3.3)
+# ---------------------------------------------------------------------------
+# Environment, secrets and credentials — never commit these
+# (Phase 1 section 3.3)
+# ---------------------------------------------------------------------------
 .env
 .env.*
 !.env.example
 
-# WordPress — only the theme and plugin are ours
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.htpasswd
+auth.json
+.npmrc
+
+# ---------------------------------------------------------------------------
+# WordPress core
+#
+# This repository holds one theme and one plugin, never WordPress itself.
+# The first-activation runbook tells you to run `wp core download`; run it in
+# a separate install directory, not here. These rules mean that if it is ever
+# run in this folder by mistake, core does not end up in the history.
+# ---------------------------------------------------------------------------
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/readme.html
+wp-config.php
+wp-config-local.php
+.wp-cli/
+wp-cli.local.yml
+
+# ---------------------------------------------------------------------------
+# Third-party plugins and themes
+#
+# Allowlist, not blocklist: everything under plugins/ and themes/ is excluded
+# and only ours is let back in. A blocklist would need updating every time
+# WooCommerce ships a new bundled dependency, and would silently fail when
+# nobody remembered to.
+# ---------------------------------------------------------------------------
+wp-content/plugins/*
+!wp-content/plugins/colourpix-core/
+
+wp-content/themes/*
+!wp-content/themes/colourpix/
+
+# Must-use plugins: ours are tracked, everything else is not. Note the `/*`
+# rather than a bare `/` — git cannot re-include anything beneath an excluded
+# directory, so the exceptions below only work if the directory itself is
+# descended into.
+#
+# Both forms are needed. WordPress does not recurse into mu-plugins
+# subdirectories, so a directory-based must-use plugin is loaded by a small
+# file sitting directly in mu-plugins/ — track the directory without that
+# loader and the plugin never runs.
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/colourpix-*/
+!wp-content/mu-plugins/colourpix-*.php
+
+wp-content/dropins/
+
+# ---------------------------------------------------------------------------
+# WordPress runtime state
+# ---------------------------------------------------------------------------
 wp-content/uploads/
 wp-content/upgrade/
+wp-content/upgrade-temp-backup/
 wp-content/cache/
 wp-content/languages/
-wp-config.php
+wp-content/debug.log
 
-# Artwork is customer data and is never version-controlled.
-# It belongs in protected storage, not in the repository (Phase 1 section 3.2.5).
+# Customer artwork is personal data and is never version-controlled.
+# It belongs in protected storage (Phase 1 section 3.2.5).
 wp-content/uploads/colourpix-artwork/
 
+# ---------------------------------------------------------------------------
+# Database dumps
+#
+# The single most dangerous thing that could land in this folder during the
+# walkthrough: a dump carries real customer records, order data and often
+# credentials, and wp-config.php being ignored does nothing to stop it.
+# ---------------------------------------------------------------------------
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# ---------------------------------------------------------------------------
+# Confidential intake workbooks
+#
+# The BLANK templates in docs/phase-2/intake/ are tracked on purpose — they
+# are the instrument that unblocks Phase 4 and they contain no figures.
+#
+# A COMPLETED workbook is different: it holds real costs, run rates and
+# margins. Never type costs into the tracked template. Open it, save a copy,
+# and keep that copy in an access-restricted location OUTSIDE this repository
+# — wherever the business already holds commercial information that not
+# everyone should read.
+#
+# Do not keep it anywhere inside this checkout, including a folder that these
+# rules ignore. Ignored is not protected: the file is still unencrypted on a
+# developer's laptop, readable by anyone with the repository, and one
+# `git add -f` away from the history.
+#
+# Note the limits of the rules below. First, .gitignore cannot protect a file
+# that is already tracked — if someone types costs into the committed blank
+# template, git records them. Second, the filename patterns only catch the
+# three suffixes listed; a workbook returned as "costs FINAL.xlsx" matches
+# nothing. They are a backstop against a mistake, not the control. Where the
+# file lives is the control.
+#
+# The full rule, and what to do if figures are committed by accident, is in
+# docs/phase-2/intake/README.md section 4.1.
+# ---------------------------------------------------------------------------
+docs/**/intake/completed/
+*-completed.xlsx
+*-filled.xlsx
+*-returned.xlsx
+
+# ---------------------------------------------------------------------------
+# Archives and local backups
+# ---------------------------------------------------------------------------
+*.bak
+*.tar
+*.tar.gz
+*.tgz
+/backup/
+/backups/
+*-backup-*/
+
+# ---------------------------------------------------------------------------
 # Editor and OS
+# ---------------------------------------------------------------------------
 .vscode/
 .idea/
 *.swp
@@ -31,7 +158,9 @@ wp-content/uploads/colourpix-artwork/
 Thumbs.db
 desktop.ini
 
+# ---------------------------------------------------------------------------
 # Logs
+# ---------------------------------------------------------------------------
 *.log
 npm-debug.log*
 debug.log
